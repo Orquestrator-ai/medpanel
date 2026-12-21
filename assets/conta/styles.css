@@ -154,3 +154,5 @@ orq-account-page, orq-admin-page { display: block; min-width: 0; }
   .oq-activity-time { white-space: normal; }
   .oq-measure-note { margin-bottom: 22px; }
 }
+.oq-provider-apple { background: #000; border-color: #000; color: #fff; }
+.oq-provider-apple:hover { box-shadow: 0 0 0 1px #000; }
