@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#0c0b0a">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <title>MedPanel Mobile — Teclado médico e CID-10 para iPhone</title>
-  <meta name="description" content="Experimente os atalhos do teclado médico MedPanel para iPhone. Conheça os modelos de escrita clínica, a consulta gratuita da CID-10, as notas, o bulário e os planos.">
+  <meta name="description" content="Veja os atalhos do teclado médico MedPanel para iPhone. Conheça os modelos de escrita clínica, a consulta gratuita da CID-10, as notas, o bulário e os planos.">
   <link rel="canonical" href="https://medpanel.orquestrator.ai/mobile/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://medpanel.orquestrator.ai/mobile/">
   <meta property="og:title" content="MedPanel Mobile · Um teclado que fala medicina.">
-  <meta property="og:description" content="Experimente os atalhos de escrita clínica e conheça a consulta gratuita da CID-10 no iPhone.">
+  <meta property="og:description" content="Veja os atalhos de escrita clínica e conheça a consulta gratuita da CID-10 no iPhone.">
   <meta property="og:image" content="https://medpanel.orquestrator.ai/mobile/capa.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,42 +23,46 @@
   <link rel="apple-touch-icon" href="../iphone/icone.png">
   <link rel="preload" href="../fonts/gs-2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../fonts/general-sans.css">
-  <link rel="stylesheet" href="mobile.css">
-  <script src="mobile.js" defer></script>
+  <link rel="stylesheet" href="../_next/static/chunks/183bfsllw8s5n.css">
+  <link rel="stylesheet" href="mobile.css?v=2">
+  <script src="mobile.js?v=2" defer></script>
 </head>
 <body id="inicio">
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="seta" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
     <symbol id="ampliar" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-    <symbol id="iphone" viewBox="0 0 24 24"><rect x="5.5" y="1.5" width="13" height="21" rx="3"/><path d="M10 4h4m-4 16h4"/></symbol>
   </svg>
   <a class="skip" href="#principal">Pular para o conteúdo</a>
-  <header class="wrap">
-    <a class="brand" href="#inicio"><img src="simbolo.webp" width="44" height="44" alt="">MedPanel <span>Mobile</span></a>
-    <nav aria-label="Navegação principal">
-      <a href="#recursos">Recursos</a>
-      <a href="#planos">Planos</a>
-      <a href="#duvidas">Dúvidas</a>
-      <a class="support" href="../iphone/">Suporte <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+  <div class="c2-barra claro">
+    <header class="barra" data-peca="barra"><a class="marca" href="https://orquestrator.ai/" aria-label="Orquestrator — página inicial"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23.4" fill="none" stroke="currentColor" stroke-width="5"></circle><rect x="24.3" y="24.3" width="15.4" height="15.4" rx="2.4" transform="rotate(45 32 32)" fill="currentColor"></rect></svg></a>
+    <nav class="chave" aria-label="Os dois lados da casa" data-lado="medicina"><a href="https://orquestrator.ai/" data-lado="orquestrator"><span>Orquestrator</span></a><a href="https://orquestrator.ai/medicina/" data-lado="medicina" aria-current="true"><span>Medicina</span></a>
     </nav>
-    <a class="compact" href="#planos">Ver planos <svg aria-hidden="true"><use href="#seta"/></svg></a>
-  </header>
+    <nav class="menu do-produto" aria-label="Nesta página"><span class="produto">MedPanel</span><a href="/">O painel</a><a href="/por-dentro/">Por dentro</a><a href="mailto:comercial@orquestrator.app?subject=Quero%20testar%20o%20MedPanel" class="chamada">Quero testar</a>
+    </nav>
+    <div class="lado"><a class="entrar" href="/conta/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="5.4" r="2.9"></circle><path d="M2.6 14.2c.5-2.9 2.6-4.5 5.4-4.5s4.9 1.6 5.4 4.5" stroke-linecap="round"></path></svg><span>Entrar</span></a><a class="loja-botao" href="https://orquestrator.ai/store/"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="0.5" y="0.5" width="5.6" height="5.6" rx="1.6"></rect><rect x="7.9" y="0.5" width="5.6" height="5.6" rx="1.6"></rect><rect x="0.5" y="7.9" width="5.6" height="5.6" rx="1.6"></rect><rect x="7.9" y="7.9" width="5.6" height="5.6" rx="1.6"></rect></svg>Store</a>
+    <button class="sanduiche" type="button" aria-label="Menu" aria-expanded="false" aria-controls="gaveta-da-casa"><i></i></button></div>
+    <nav class="gaveta" id="gaveta-da-casa" aria-label="Menu" hidden=""><span class="produto">MedPanel</span><a href="/">O painel</a><a href="/por-dentro/">Por dentro</a><a href="mailto:comercial@orquestrator.app?subject=Quero%20testar%20o%20MedPanel" class="chamada">Quero testar</a><a href="/conta/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="5.4" r="2.9"></circle><path d="M2.6 14.2c.5-2.9 2.6-4.5 5.4-4.5s4.9 1.6 5.4 4.5" stroke-linecap="round"></path></svg>Entrar</a>
+    </nav>
+    </header></div>
   <main id="principal">
     <section class="hero" aria-labelledby="titulo">
       <div class="wrap stage">
         <div class="pitch">
-          <p class="label"><svg aria-hidden="true"><use href="#iphone"/></svg> Escrita clínica para iPhone</p>
+          <p class="label"><img width="28" height="28" src="simbolo.webp" alt=""> MedPanel Mobile · iPhone</p>
           <h1 id="titulo">Um teclado que <em>fala medicina.</em></h1>
           <p class="lead">Use <strong>/soap</strong> para abrir um modelo de evolução. Consulte a <span>CID-10</span> grátis, mesmo sem internet.</p>
           <div class="actions">
             <a class="button store" href="https://apps.apple.com/br/app/id6849997071">Ver na App Store <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-            <a class="more" href="#recursos">Ver recursos <svg aria-hidden="true"><use href="#seta"/></svg></a>
+            <a class="more" href="#planos">Ver planos <svg aria-hidden="true"><use href="#seta"/></svg></a>
           </div>
           <p class="availability">Em análise na App Store brasileira.</p>
         </div>
-        <div class="device" id="demo" role="group" aria-label="Demonstração interativa de modelos do teclado">
+        <div class="device" id="demo" role="group" aria-label="Demonstração dos atalhos do teclado">
           <div class="glass">
             <div class="status" aria-hidden="true">
               <span>9:41</span><i></i>
@@ -68,22 +72,18 @@
                 <rect x="43.5" y="3.5" width="14" height="7" rx="1.5"/><path d="M60 5h1.5v4H60z"/>
               </svg>
             </div>
-            <div class="paper">
-              <div class="paper-top"><img src="simbolo.webp" width="24" height="24" alt="">MedPanel <small>Demonstração</small></div>
-              <div class="example" aria-live="polite" aria-atomic="true">
-                <p>SOAP</p>
-                <ul><li>Subjetivo</li><li>Objetivo</li><li>Avaliação</li><li>Plano</li></ul>
-              </div>
+            <div class="paper-top">
+              <img src="simbolo.webp" width="24" height="24" alt="">MedPanel
+              <small>Demonstração</small>
+              <button class="play" type="button" aria-controls="filme" aria-label="Reproduzir demonstração" hidden>
+              <svg aria-hidden="true"><use href="#play"/></svg>
+            </button>
             </div>
-            <div class="pad" hidden>
-              <p id="tocar">Toque em um atalho</p>
-              <div class="shortcuts" role="group" aria-labelledby="tocar">
-                <button type="button" aria-pressed="true">/soap</button>
-                <button type="button" aria-pressed="false">/anamnese</button>
-                <button type="button" aria-pressed="false">/alta</button>
-              </div>
-            </div>
-            <img class="keyboard" src="teclado.webp" width="812" height="706" fetchpriority="high" alt="Teclado MedPanel com atalhos e barra de formatação.">
+            <video id="filme" width="640" height="1136" playsinline muted loop preload="none"
+              poster="documento.webp" aria-label="Ao tocar na barra e escolher /soap, /anamnese ou /alta, o documento mostra os campos do modelo em linhas. Exemplos abreviados.">
+              <source src="comandos.mp4" type="video/mp4">
+              A barra abre atalhos para os modelos SOAP, anamnese e alta hospitalar.
+            </video>
           </div>
         </div>
       </div>
@@ -122,13 +122,66 @@
       </div>
     </section>
 
+    <section class="tools wrap" aria-labelledby="ferramentas">
+      <h2 id="ferramentas">Um teclado dotado de conteúdo médico <em>e praticidades.</em></h2>
+      <div class="showcase" role="group" aria-label="Funções do teclado" aria-roledescription="carrossel">
+        <div class="reel-controls" hidden>
+          <button class="play" type="button" aria-controls="destaques" aria-label="Reproduzir destaques" hidden>
+              <svg aria-hidden="true"><use href="#play"/></svg>
+            </button>
+          <span class="position" aria-hidden="true">01 / 03</span>
+          <button type="button" class="back" aria-label="Função anterior" aria-controls="destaques"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          <button type="button" class="next" aria-label="Próxima função" aria-controls="destaques"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+        </div>
+        <div class="slides" id="destaques" aria-live="off">
+          <article>
+            <div class="visual calendar" aria-hidden="true">
+              <div><small>Obstetrícia</small><strong>24 <i>sem</i> 3 <i>dias</i></strong><span>Idade gestacional · Exemplo</span></div>
+            </div>
+            <div class="caption">
+              <p class="label">Prevista na atualização</p>
+              <h3>Calculadora gestacional integrada</h3>
+              <p>Em Obstetrícia, estime a idade gestacional e a data provável do parto pela última menstruação ou pelo ultrassom.</p>
+            </div>
+          </article>
+          <article>
+            <div class="visual numbers" aria-hidden="true">
+              <div><small>72 × 3</small><strong>216</strong><span>Inserir resultado</span></div>
+            </div>
+            <div class="caption">
+              <p class="label">Sem trocar de app</p>
+              <h3>Calculadora tradicional</h3>
+              <p>Faça a conta no teclado. Insira só o resultado ou leve a operação inteira para o texto, sem precisar copiar e colar.</p>
+            </div>
+          </article>
+          <article>
+            <div class="visual toolbar" aria-hidden="true">
+              <div><span>Retorno</span><div><b>Aa</b><b>B</b><i>I</i><b>“ ”</b><b>( )</b></div></div>
+            </div>
+            <div class="caption">
+              <p class="label">Edição no teclado</p>
+              <h3>Uma faixa cheia de possibilidades</h3>
+              <p>Selecione um trecho para mudar as maiúsculas ou colocar aspas e parênteses ao redor dele. A faixa acompanha o que você está fazendo.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <ul class="gestures" aria-label="Mais recursos do teclado">
+        <li><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="20" rx="6"/><path d="M24 2l-6 4M19 16v8m0-4a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg><span>Deslize na vogal <strong>para acentuar.</strong></span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 22v5h22v-5M2 12h8m-4-4-4 4 4 4m24-4h-8m4-4 4 4-4 4M13 4h6m-3 0v16m-3 0h6"/></svg><span>Use a barra de espaço <strong>para mover o cursor.</strong></span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 12h15a8 8 0 0 1 0 16h-9M12 5l-7 7 7 7"/></svg><span>Desfaça uma correção <strong>sem redigitar.</strong></span></li>
+      </ul>
+    </section>
+
     <section class="plans" id="planos" aria-labelledby="precos">
       <div class="wrap">
-        <div class="intro">
-          <p class="label">Planos para iPhone</p>
-          <h2 id="precos">Comece pela <em>CID-10 grátis.</em></h2>
-          <p>Para usar os modelos, as notas e o bulário, escolha o período da assinatura. Os dois planos incluem os mesmos recursos.</p>
-        </div>
+        <h2 id="precos">Dois planos. <em>Os mesmos recursos.</em></h2>
+        <ul class="benefits" aria-label="O que a assinatura inclui">
+          <li>Teclado médico com atalhos e calculadora tradicional</li>
+          <li>Modelos de consulta, documentos e frases pessoais</li>
+          <li>Notas e pesquisa de medicamentos com PDFs locais</li>
+        </ul>
         <div class="prices">
           <article>
             <h3>Mensal</h3>
@@ -161,7 +214,7 @@
         </details>
         <details>
           <summary>Como uso o teclado em outros apps?</summary>
-          <p>No iPhone, abra Ajustes › Geral › Teclado › Teclados › Adicionar Novo Teclado e escolha MedPanel. Em um campo compatível, mantenha o globo pressionado e selecione MedPanel. Com uma assinatura ativa, digite <strong>/soap</strong> e toque em ⇥ para inserir o modelo. Alguns apps e campos de senha exigem o teclado do sistema.</p>
+          <p>No iPhone, abra Ajustes › Geral › Teclado › Teclados › Adicionar Novo Teclado e escolha MedPanel. Em um campo compatível, mantenha o globo pressionado e selecione MedPanel. Com a assinatura ativa, toque em <strong>/</strong> e escolha <strong>/soap</strong> na faixa para inserir o modelo. Revise os campos antes de usar. Alguns apps e campos de senha exigem o teclado do sistema.</p>
         </details>
         <details>
           <summary>Preciso permitir Acesso Total?</summary>
@@ -181,21 +234,50 @@
         </details>
       </div>
     </section>
-  </main>
-  <footer>
-    <div class="wrap">
-      <div class="footrow">
-        <a class="brand" href="#inicio"><img src="simbolo.webp" width="36" height="36" alt="">MedPanel <span>Mobile</span></a>
-        <nav aria-label="Links institucionais">
-          <a href="../iphone/">Suporte</a>
-          <a href="../iphone/privacidade.html">Privacidade</a>
-          <a href="../iphone/termos.html">Termos de uso</a>
-        </nav>
-      </div>
+    <aside class="notice wrap" aria-label="Informações sobre o aplicativo">
       <p>O MedPanel apoia a escrita e a consulta de referências. Não faz diagnósticos, não indica tratamentos nem substitui a avaliação profissional. Revise o texto e evite dados que identifiquem pacientes.</p>
-      <p>Orquestrator · C&amp;C Health and Research Inova Simples (I.S.)</p>
-    </div>
-  </footer>
+      <nav aria-label="Documentos do iPhone"><a href="../iphone/privacidade.html">Privacidade do app</a><a href="../iphone/termos.html">Termos de uso</a></nav>
+    </aside>
+  </main>
+  <footer data-tom="claro"><div><div><p><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="23.4" fill="none" stroke="currentColor" stroke-width="5"></circle><rect x="24.3" y="24.3" width="15.4" height="15.4" rx="2.4" transform="rotate(45 32 32)" fill="currentColor"></rect></svg>Orquestrator</p><p>Software para médicos e para quem trabalha com várias IAs.</p></div>
+    <nav aria-label="Rodapé — Medicina"><p>Medicina</p>
+    <ul>
+    <li><a href="/">MedPanel</a></li>
+    <li><a href="https://orquestrator.ai/encontro/">Agenda Med</a></li>
+    <li><a href="https://orquestrator.ai/escala/">Escala</a></li>
+    <li><a href="https://orquestrator.ai/quadro/">Quadro</a></li>
+    <li><a href="https://orquestrator.ai/calculadoras/">Calculadoras</a></li>
+    </ul>
+    </nav>
+    <nav aria-label="Rodapé — Orquestrator"><p>Orquestrator</p>
+    <ul>
+    <li><a href="https://orquestrator.app/">Orquestrator App</a></li>
+    <li><a href="https://orquestrator.app/chat/">Chat Orquestrator</a></li>
+    <li><a href="https://orquestrator.app/atendimento/">Atendimento do aplicativo</a></li>
+    <li><a href="https://orquestrator.app/orquestrator-app/enxame/">AI Swarm</a></li>
+    <li><a href="https://orquestrator.ai/ai-cask/">AI Cask</a></li>
+    </ul>
+    </nav>
+    <nav aria-label="Rodapé — A casa"><p>A casa</p>
+    <ul>
+    <li><a href="https://orquestrator.ai/dev/">orquestrator.dev</a></li>
+    <li><a href="https://orquestrator.ai/store/">Store</a></li>
+    <li><a href="https://orquestrator.ai/privacidade/">Política de Privacidade</a></li>
+    </ul>
+    </nav>
+    <address>
+    <ul>
+    <li><span>Contato</span><a href="mailto:contato@orquestrator.app">contato@orquestrator.app</a></li>
+    <li><span>Comercial</span><a href="mailto:comercial@orquestrator.app">comercial@orquestrator.app</a></li>
+    </ul>
+    <ul role="list" aria-label="Redes sociais">
+    <li><a aria-label="Instagram" href="https://www.instagram.com/orquestrator/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="2.1" y="2.1" width="19.8" height="19.8" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="17.7" cy="6.3" r="1.25"></circle></svg></a></li>
+    <li><span role="img" aria-label="YouTube — sem link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></span></li>
+    <li><span role="img" aria-label="TikTok — sem link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path></svg></span></li>
+    <li><span role="img" aria-label="Facebook — sem link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"></path></svg></span></li>
+    </ul>
+    </address></div><p>© 2026 C&amp;C Health and Research Inova Simples (I.S.) · CNPJ 69.698.763/0001-54 · Iporá – GO</p>
+    </footer>
 
   <dialog id="foto" aria-labelledby="legenda">
     <div class="bar"><h2 id="legenda">Tela do app</h2><form method="dialog"><button aria-label="Fechar imagem" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button></form></div>
@@ -205,9 +287,9 @@
     <form method="dialog"><button aria-label="Fechar aviso" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button></form>
     <img src="icone.webp" alt="" width="68" height="68">
     <h2 id="lancamento">MedPanel para iPhone</h2>
-    <p id="aviso">A Apple ainda está avaliando o app. Até a liberação no Brasil, a App Store pode mostrar “Página não encontrada”. Enquanto isso, experimente os atalhos nesta página.</p>
+    <p id="aviso">A Apple ainda está avaliando o app. Até a liberação no Brasil, a App Store pode mostrar “Página não encontrada”. Enquanto isso, veja os atalhos em ação.</p>
     <a class="button" href="https://apps.apple.com/br/app/id6849997071">Consultar na App Store <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-    <a class="more" href="#demo">Experimente os atalhos <svg aria-hidden="true"><use href="#seta"/></svg></a>
+    <a class="more" href="#demo">Ver demonstração <svg aria-hidden="true"><use href="#seta"/></svg></a>
   </dialog>
 </body>
 </html>
