@@ -1,0 +1,324 @@
+/* Abertura escura do app e papel claro do editor de notas. */
+:root {
+  color-scheme: dark;
+  --black: #0c0b0a;
+  --milk: #faf7ef;
+  --gold: #edcb92;
+  --muted: #c6c2bc;
+  --line: #ffffff26;
+  --ink: #172e35;
+  --copper: #764b15;
+  --side: clamp(1.25rem, 6.4vw, 7rem);
+  --space: clamp(4.25rem, 8vw, 7.9rem);
+  --ease: cubic-bezier(.22,1,.32,1);
+  font: 100%/1.5 "General Sans", "Helvetica Neue", sans-serif;
+  background: var(--black);
+  color: var(--milk);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, form, ul { margin: 0 }
+a { color: inherit; text-decoration: none }
+button { color: inherit; font: inherit; border: none; background: none; padding: 0 }
+a, button, summary { cursor: pointer; touch-action: manipulation }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
+.features :focus-visible, .glass :focus-visible { outline-color: #156590 }
+::selection { color: #171009; background: #edcb92 }
+img { display: block; max-width: 100%; height: auto }
+svg { flex: none; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+.icons { position: absolute; width: 0; height: 0 }
+[hidden] { display: none !important }
+.wrap { width: min(calc(100% - 2 * var(--side)), 74rem); margin-inline: auto }
+.skip { position: fixed; z-index: 5; top: -8rem; left: 1rem; padding: 1rem; background: var(--black) }
+.skip:focus { top: 1rem }
+header, nav, .brand, nav a, .compact, .footrow, .actions, .button, .more, .label, .bar {
+  display: flex;
+  align-items: center;
+}
+header, .footrow, .bar { justify-content: space-between; gap: 1rem }
+header { min-height: 5.75rem; padding-block: calc(.65rem + env(safe-area-inset-top)) .65rem; border-bottom: 1px solid var(--line) }
+.brand { font: 500 1.55rem/1 "General Sans",sans-serif; letter-spacing: -.055em; white-space: nowrap; min-height: 44px }
+.brand img { margin-right: .48rem }
+.brand span { color: var(--gold); font-weight: 400; margin-left: .24em }
+nav { gap: clamp(1.25rem,3vw,2.75rem); font-size: .94rem; font-weight: 500 }
+nav a, .more, .compact { min-height: 44px; gap: .52rem; transition: color .2s }
+.support, .compact { padding: .5rem 1.12rem; border-radius: 99px; border: 1px solid #ffffff40 }
+.support svg, .compact svg { width: 1em }
+.compact { display: none }
+.hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse 38% 60% at 74% 48%, #4e381e99, transparent);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2% 0 0;
+  background: url("luz.webp") center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(90deg, #0008, #0001 15%, #0002 37%, black 62%);
+}
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+  align-items: center;
+  gap: 2.5rem;
+  padding-block: clamp(2.75rem,4.7vw,5rem) clamp(3.8rem,6vw,6.25rem);
+}
+.label {
+  gap: .6rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-size: .78rem;
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: .145em;
+}
+.label svg { width: 1.5em; height: 1.5em }
+h1, h2 { font-weight: 500; line-height: 1.04; letter-spacing: -.05em; text-wrap: balance }
+h1 { font-size: clamp(3.25rem,5.95vw,5.18rem); margin: 1.4rem 0 1.65rem }
+em { color: var(--gold); font: italic 1.09em/.98 Georgia, "Times New Roman", serif; letter-spacing: -.052em }
+h1 em { display: block }
+.lead { font-size: clamp(1.08rem,1.5vw,1.29rem); color: #dad7d0; max-width: 26em; line-height: 1.54; text-wrap: pretty }
+strong { font-weight: 600 }
+.lead span { white-space: nowrap }
+.lead strong { color: var(--gold) }
+.actions { gap: 1.8rem; margin-top: 2.1rem; flex-wrap: wrap }
+.button {
+  min-height: 3.5rem;
+  padding: .9rem 1.55rem;
+  gap: .9rem;
+  border-radius: 99px;
+  font-size: 1.02rem;
+  line-height: 1.15;
+  font-weight: 600;
+  background: var(--milk);
+  color: #12110f;
+  justify-content: center;
+  transition: background .22s, transform .25s var(--ease);
+}
+.button svg, .more svg { transition: transform .3s var(--ease) }
+.more { font-size: 1rem; font-weight: 500; width: fit-content }
+.more svg { color: var(--gold) }
+.availability { margin-top: 1rem; font-size: .83rem; line-height: 1.5; color: #bcb7b0 }
+.button:active, .shortcuts button:active { transform: scale(.97) }
+
+/* A moldura cresce com a fonte; só a barra de estado é decorativa. */
+.device {
+  position: relative;
+  width: min(100%,clamp(18.75rem,24vw,21.25rem));
+  justify-self: center;
+  border-radius: 3.35rem;
+  padding: .62rem;
+  background: linear-gradient(128deg,#b8a791 1%,#534a40 6%,#eddbbe 14%,#725f4d 25%,#282420 43%,#e7d5b7 74%,#67584b 87%,#afa087);
+  box-shadow: inset 0 0 0 1px #e3d2b6a6, inset 0 0 0 3px #ffffff2a, 0 26px 60px #0009, 0 0 70px #eab66410;
+  scroll-margin-top: 1.5rem;
+}
+.device::before, .device::after {
+  content: ""; position: absolute; background: linear-gradient(#d4c7af,#6e6052 16%,#443731 80%,#cdbda9);
+  border-radius: 3px; width: 3px; height: 12%; top: 28%; right: -2px;
+}
+.device::after { right: auto; left: -2px; top: 22%; height: 8%; box-shadow: 0 4rem 1px #8d8172 }
+.glass {
+  background: linear-gradient(125deg,#fcf8f0,#fffefa 65%);
+  color: var(--ink);
+  border-radius: 2.86rem;
+  overflow: hidden;
+  box-shadow: 0 0 0 .42rem #070706;
+}
+.status { display: flex; align-items: center; justify-content: space-between; padding: .7rem 8.5% .55rem 11%; font-size: .86rem; color: #151410; font-weight: 600 }
+.status i { position: absolute; left: 50%; transform: translateX(-50%); height: 1.55rem; width: 26%; background: #050505; border-radius: 99px }
+.status svg { width: 3.25rem; height: auto; stroke: none; fill: currentColor }
+.paper { padding: .45rem 6% .7rem }
+.paper-top { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; font: 1.27rem Georgia,serif; padding-bottom: .86rem; border-bottom: 1px solid #71450e24 }
+.paper-top small { margin-left: auto; color: #79511e; font: 500 .72rem "General Sans",sans-serif }
+.example { padding: 1.06rem 0 .45rem }
+.example p { font-weight: 600; font-size: 1.35rem; line-height: 1.2; letter-spacing: -.035em; margin-bottom: .66rem }
+.example ul { padding: 0; list-style: none }
+.example li { display: flex; align-items: center; font-size: .94rem; min-height: 2.26rem; gap: .48rem; border-bottom: 1px solid #182e3516 }
+.example li::before { content: ""; width: .37rem; height: .37rem; background: #b88841; border-radius: 1px; transform: rotate(45deg) }
+.example li:first-child::after { content: ""; height: 1.15em; width: 2px; background: #89591d }
+.pad { padding: .28rem .65rem .8rem; text-align: center }
+.pad p { color: #635542; font-size: .79rem; font-weight: 500; margin-bottom: .5rem }
+.shortcuts { display: flex; flex-wrap: wrap; gap: .32rem }
+.shortcuts button {
+  flex: 1 0 auto; padding: .45rem .28rem; min-height: 44px; border-radius: .8rem;
+  font-size: .89rem; color: var(--copper); font-weight: 600;
+  background: #f7efdf; border: 1px solid #e6d5ba;
+  transition: transform .18s, color .2s, background .2s;
+}
+.shortcuts [aria-pressed="true"] { background: #744915; color: #fff; border-color: #744915 }
+.keyboard { width: 100%; user-select: none; pointer-events: none }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes appear { from { opacity: 0; transform: translateY(.75rem) } to { opacity: 1; transform: none } }
+  .pitch, .device { animation: appear .75s var(--ease) backwards }
+  .device { animation-delay: .09s }
+  .example li { animation: appear .32s var(--ease) backwards }
+  .example li:nth-child(2) { animation-delay: .035s }
+  .example li:nth-child(3) { animation-delay: .07s }
+  .example li:nth-child(4) { animation-delay: .105s }
+}
+.features, .plans, .questions { padding-block: var(--space) }
+.features { background: #f8f5ed; color: var(--ink); color-scheme: light }
+.features .label, .features em { color: var(--copper) }
+h2 { font-size: clamp(2.65rem,4.6vw,4.35rem) }
+.label + h2 { margin-top: 1rem }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(1.4rem,3vw,3rem); margin-top: 3.4rem }
+.shot {
+  display: block; position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(145deg,#eee5d6,#d4b991);
+  aspect-ratio: 1/.96;
+  border-radius: 1.65rem;
+  box-shadow: inset 0 0 0 1px #6a470e0f;
+  cursor: zoom-in;
+}
+article:nth-child(2) .shot { background: linear-gradient(150deg,#cadad9,#7e9698) }
+article:nth-child(3) .shot { background: linear-gradient(145deg,#efdbc4,#c6a27c) }
+.shot img {
+  margin: 12% auto 0; width: 79%; border-radius: 12% 12% 0 0 / 5.5% 5.5% 0 0;
+  box-shadow: 0 0 0 5px #191919,0 0 0 7px #af9d83, 0 12px 27px #17130d40;
+  transition: transform .65s var(--ease);
+}
+.shot svg, dialog button {
+  display: grid; place-items: center;
+  background: #141413; color: var(--milk);
+  width: 44px; height: 44px; border-radius: 50%;
+}
+.shot svg { position: absolute; bottom: .85rem; right: .85rem; padding: .75rem }
+h3 { font-size: clamp(1.44rem,2vw,1.86rem); font-weight: 500; line-height: 1.22; letter-spacing: -.042em }
+.gallery h3 { margin-top: 1.6rem }
+.gallery p, .intro > p:last-child, .prices p:not(.price), .checkout p, details p { line-height: 1.62; text-wrap: pretty; color: var(--muted) }
+.gallery p { margin-top: .65rem; color: #415358; font-size: 1.04rem }
+.plans { position: relative; background: radial-gradient(ellipse 45% 55% at 78% 55%, #3426158c, transparent) }
+.intro > p:last-child { margin-top: 1.3rem; max-width: 40rem; font-size: 1.14rem }
+.prices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.3rem; margin-block: 2.5rem 2rem }
+.prices article { border-radius: 1.7rem; border: 1px solid #ffffff38; padding: clamp(1.6rem,3.3vw,3rem); background: #ffffff06 }
+.prices .year { border-color: #d6b57b99; background: linear-gradient(115deg,#ebbc6414,#ebbc6406) }
+.year h3, .checkout strong, .prices .year .saving { color: var(--gold) }
+.prices .price { font-size: clamp(2.5rem,4.3vw,3.85rem); line-height: 1.12; margin: 1.85rem 0 .65rem; font-weight: 500; letter-spacing: -.055em }
+.price span { font-size: 1.04rem; letter-spacing: 0; font-weight: 400; color: var(--muted); white-space: nowrap }
+.saving { margin-top: .75rem; font-weight: 500 }
+.checkout { display: flex; align-items: center; justify-content: space-between; gap: 2.5rem }
+.checkout p { max-width: 47rem; font-size: .98rem }
+.checkout .button { flex: none }
+.questions { display: grid; grid-template-columns: 2fr 3fr; gap: 3rem; border-top: 1px solid var(--line) }
+.questions h2 { max-width: 8em }
+.questions .more { margin-top: 1.25rem; color: var(--gold) }
+details { border-bottom: 1px solid var(--line) }
+summary { list-style: none; display: flex; align-items: center; gap: 1rem; justify-content: space-between; font-size: 1.19rem; font-weight: 500; line-height: 1.4; letter-spacing: -.018em; padding-block: 1.42rem }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; color: var(--gold); font-weight: 400; font-size: 1.6rem; line-height: 1 }
+details[open] summary::after { content: "−" }
+details p { padding: 0 1.5rem 1.45rem 0 }
+footer { background: #151412; padding: 3rem 0 calc(2.75rem + env(safe-area-inset-bottom)) }
+.footrow, footer nav { flex-wrap: wrap }
+.footrow { padding-bottom: 1.55rem; margin-bottom: 1.4rem; border-bottom: 1px solid var(--line) }
+footer p { color: #b7b4ad; font-size: .85rem; max-width: 58rem; text-wrap: pretty }
+footer p + p { margin-top: .85rem }
+
+html:has(dialog[open]) { overflow: hidden }
+dialog { border: 0; color: var(--milk); padding: 0; background: transparent; max-height: 94vh; max-height: 94dvh }
+dialog::backdrop { background: #080705ec }
+dialog svg { width: 1.3rem; height: 1.3rem }
+dialog button { background: #353330; margin: .32rem }
+.bar h2 { font-size: 1.18rem; letter-spacing: -.02em }
+#foto img { max-width: 90vw; width: auto; height: auto; max-height: calc(92vh - 62px); max-height: calc(92dvh - 62px); border-radius: 1.65rem; margin: auto }
+#loja { position: fixed; padding: clamp(1.4rem,5vw,2.8rem); background: #1a1815; max-width: min(27rem,91vw); border: 1px solid var(--line); border-radius: 1.6rem }
+#loja form { position: absolute; top: .5rem; right: .5rem }
+#loja img { border-radius: 22% }
+#loja h2 { font-size: 1.9rem; margin-block: 1.3rem .8rem; letter-spacing: -.045em }
+#loja p { color: var(--muted); line-height: 1.56 }
+#loja .button { margin: 1.55rem auto .6rem }
+#loja .more { margin: auto }
+@media (hover: hover) {
+  nav a:hover, .more:hover, .compact:hover, summary:hover { color: var(--gold) }
+  .button:hover { background: #f2d8ab }
+  .button:hover svg { transform: translate(2px,-2px) }
+  .more:hover svg { transform: translateY(2px) }
+  .shot:hover img { transform: translateY(-2.25%) }
+  .shortcuts button:hover { border-color: var(--copper) }
+}
+
+@media (max-width: 62rem) {
+  :root { --side: 4.5vw }
+  .stage { gap: 1rem; grid-template-columns: 1.15fr 1fr }
+  .actions { gap: 1.1rem }
+  .button { font-size: .97rem; padding-inline: 1.15rem; gap: .65rem }
+  .more { font-size: .95rem }
+  .gallery { gap: 1.35rem }
+  .gallery p { font-size: 1rem }
+  .questions { gap: 1.5rem }
+}
+@media (max-width: 48rem) {
+  :root { --side: max(1.25rem,5.3vw) }
+  header { min-height: 4.5rem }
+  header nav { display: none }
+  .brand { font-size: 1.25rem }
+  .brand img { width: 2rem; margin-right: .35rem }
+  .compact { display: flex; font-size: .86rem; gap: .25rem; padding: .45rem .85rem; font-weight: 500 }
+  .hero { background: radial-gradient(ellipse 75% 40% at 50% 64%,#65472077, transparent) }
+  .hero::before {
+    inset: auto 0 7rem; height: 35rem;
+    background: url("luz-p.webp") center / 165% 100% no-repeat;
+    mask-image: linear-gradient(transparent, black 26% 75%, transparent);
+  }
+  .stage { grid-template-columns: minmax(0,1fr); gap: 1.8rem; padding-block: 2.1rem 3.4rem }
+  .pitch { text-align: center; max-width: 30rem; margin-inline: auto }
+  .pitch .label, .actions { justify-content: center }
+  .label { font-size: .71rem; letter-spacing: .12em }
+  h1 { margin: 1rem auto 1.15rem; font-size: clamp(2.26rem,11.3vw,3.85rem); line-height: 1.06 }
+  .lead { font-size: 1.04rem; line-height: 1.5; text-wrap: balance }
+  .actions { margin-top: 1.5rem; gap: 1.25rem }
+  .actions .button { min-height: 3.25rem }
+  .availability { font-size: .78rem; max-width: 25rem; margin: .85rem auto 0; text-wrap: balance }
+  .device { width: min(100%,19.75rem) }
+  .example { padding-block: .7rem .25rem }
+  .example li { min-height: 1.96rem }
+  .paper { padding-bottom: .45rem }
+  .actions .button { padding-inline: 1rem }
+  h2 { font-size: clamp(2.23rem,9.5vw,3.3rem) }
+  .features em, .plans em { display: block }
+  .features .wrap, .plans .wrap, .questions { max-width: 32rem }
+  .gallery, .questions, .prices { grid-template-columns: minmax(0,1fr) }
+  .gallery { gap: 2.7rem; margin-top: 2.1rem }
+  .gallery h3 { margin-top: 1.15rem; font-size: 1.66rem }
+  .gallery p { margin-top: .4rem }
+  .shot { aspect-ratio: 1/.79 }
+  .shot img { margin-top: 9%; width: 74% }
+  .intro > p:last-child { font-size: 1.04rem }
+  .prices { gap: .9rem; margin-block: 1.85rem 1.35rem }
+  .prices article { padding: 1.5rem; border-radius: 1.3rem }
+  .prices .price { margin: 1rem 0 .45rem }
+  .prices p:not(.price) { font-size: .95rem }
+  .price span { font-size: .97rem }
+  .checkout { flex-direction: column; align-items: stretch; gap: 1.5rem }
+  .checkout p { font-size: .93rem }
+  .checkout .button { font-size: 1.05rem }
+  .questions h2 { max-width: none }
+  .questions .more { margin-top: .75rem }
+  .questions { gap: .9rem }
+  summary { font-size: 1.08rem; padding-block: 1.22rem }
+  footer { padding-top: 2rem }
+  footer nav { gap: .4rem 1.2rem; font-size: .9rem }
+  .footrow { gap: .6rem; padding-bottom: .85rem }
+}
+@media (max-width: 23.5rem) {
+  :root { --side: 1rem }
+  header { gap: .35rem; flex-wrap: wrap }
+  .compact { padding: .25rem .66rem; font-size: .81rem }
+  .brand { font-size: 1.15rem }
+  .brand img { width: 1.7rem }
+  .actions { gap: .65rem }
+  .actions .button { padding-inline: .9rem; font-size: .89rem }
+  .actions .more { font-size: .84rem; gap: .25rem }
+  .lead { font-size: 1rem }
+  .prices .price { font-size: 2.18rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  *, *::before, *::after { transition: none !important; animation: none !important }
+  .button:active, .shortcuts button:active, .shot:hover img { transform: none }
+}

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0b0a">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>MedPanel Mobile — Teclado médico e CID-10 para iPhone</title>
+  <meta name="description" content="Experimente os atalhos do teclado médico MedPanel para iPhone. Conheça os modelos de escrita clínica, a consulta gratuita da CID-10, as notas, o bulário e os planos.">
+  <link rel="canonical" href="https://medpanel.orquestrator.ai/mobile/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://medpanel.orquestrator.ai/mobile/">
+  <meta property="og:title" content="MedPanel Mobile · Um teclado que fala medicina.">
+  <meta property="og:description" content="Experimente os atalhos de escrita clínica e conheça a consulta gratuita da CID-10 no iPhone.">
+  <meta property="og:image" content="https://medpanel.orquestrator.ai/mobile/capa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MedPanel Mobile, teclado para escrita clínica no iPhone.">
+  <link rel="icon" href="icone.webp">
+  <link rel="apple-touch-icon" href="../iphone/icone.png">
+  <link rel="preload" href="../fonts/gs-2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../fonts/general-sans.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="mobile.js" defer></script>
+</head>
+<body id="inicio">
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="seta" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="ampliar" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="iphone" viewBox="0 0 24 24"><rect x="5.5" y="1.5" width="13" height="21" rx="3"/><path d="M10 4h4m-4 16h4"/></symbol>
+  </svg>
+  <a class="skip" href="#principal">Pular para o conteúdo</a>
+  <header class="wrap">
+    <a class="brand" href="#inicio"><img src="simbolo.webp" width="44" height="44" alt="">MedPanel <span>Mobile</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="#recursos">Recursos</a>
+      <a href="#planos">Planos</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a class="support" href="../iphone/">Suporte <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    </nav>
+    <a class="compact" href="#planos">Ver planos <svg aria-hidden="true"><use href="#seta"/></svg></a>
+  </header>
+  <main id="principal">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="wrap stage">
+        <div class="pitch">
+          <p class="label"><svg aria-hidden="true"><use href="#iphone"/></svg> Escrita clínica para iPhone</p>
+          <h1 id="titulo">Um teclado que <em>fala medicina.</em></h1>
+          <p class="lead">Use <strong>/soap</strong> para abrir um modelo de evolução. Consulte a <span>CID-10</span> grátis, mesmo sem internet.</p>
+          <div class="actions">
+            <a class="button store" href="https://apps.apple.com/br/app/id6849997071">Ver na App Store <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <a class="more" href="#recursos">Ver recursos <svg aria-hidden="true"><use href="#seta"/></svg></a>
+          </div>
+          <p class="availability">Em análise na App Store brasileira.</p>
+        </div>
+        <div class="device" id="demo" role="group" aria-label="Demonstração interativa de modelos do teclado">
+          <div class="glass">
+            <div class="status" aria-hidden="true">
+              <span>9:41</span><i></i>
+              <svg viewBox="0 0 62 14" fill="currentColor">
+                <path d="M0 8h3v5H0zm5-2h3v7H5zm5-3h3v10h-3zm5-2h3v12h-3zM22 5q8-8 16 0l-2 2q-6-6-12 0zm3 3q5-5 10 0l-2 2q-3-3-6 0zm3 3q2-2 4 0l-2 2z"/>
+                <rect x="42" y="2" width="17" height="10" rx="2.5" fill="none" stroke="currentColor"/>
+                <rect x="43.5" y="3.5" width="14" height="7" rx="1.5"/><path d="M60 5h1.5v4H60z"/>
+              </svg>
+            </div>
+            <div class="paper">
+              <div class="paper-top"><img src="simbolo.webp" width="24" height="24" alt="">MedPanel <small>Demonstração</small></div>
+              <div class="example" aria-live="polite" aria-atomic="true">
+                <p>SOAP</p>
+                <ul><li>Subjetivo</li><li>Objetivo</li><li>Avaliação</li><li>Plano</li></ul>
+              </div>
+            </div>
+            <div class="pad" hidden>
+              <p id="tocar">Toque em um atalho</p>
+              <div class="shortcuts" role="group" aria-labelledby="tocar">
+                <button type="button" aria-pressed="true">/soap</button>
+                <button type="button" aria-pressed="false">/anamnese</button>
+                <button type="button" aria-pressed="false">/alta</button>
+              </div>
+            </div>
+            <img class="keyboard" src="teclado.webp" width="812" height="706" fetchpriority="high" alt="Teclado MedPanel com atalhos e barra de formatação.">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="recursos" aria-labelledby="telas">
+      <div class="wrap">
+        <p class="label">Por dentro do MedPanel</p>
+        <h2 id="telas">Do código à nota, <em>no mesmo app.</em></h2>
+        <div class="gallery">
+          <article>
+            <a class="shot" href="cid.webp" aria-label="Ampliar tela da CID-10">
+              <img loading="lazy" width="770" height="1673" src="cid.webp" alt="Busca offline por J069 com o resultado J06.9 e a opção de copiar.">
+              <svg aria-hidden="true"><use href="#ampliar"/></svg>
+            </a>
+            <h3>CID-10 gratuita</h3>
+            <p>Pesquise por nome, sigla ou código, mesmo sem sinal. Copie só o código ou inclua a descrição. Sem conta e sem assinatura.</p>
+          </article>
+          <article>
+            <a class="shot" href="bulario.webp" aria-label="Ampliar tela do Bulário">
+              <img loading="lazy" width="770" height="1673" src="bulario.webp" alt="Painel do Bulário com busca por medicamento, princípio ativo ou registro e acesso a Meus PDFs.">
+              <svg aria-hidden="true"><use href="#ampliar"/></svg>
+            </a>
+            <h3>Bulário no bolso</h3>
+            <p>Busque por nome ou princípio ativo sem internet. Quando estiver online, consulte a bula disponível na Anvisa. Guarde o PDF para ler depois.</p>
+          </article>
+          <article>
+            <a class="shot" href="notas.webp" aria-label="Ampliar tela de Notas">
+              <img loading="lazy" width="770" height="1673" src="notas.webp" alt="Editor de Notas do MedPanel com lembrete de revisão e ferramentas de formatação.">
+              <svg aria-hidden="true"><use href="#ampliar"/></svg>
+            </a>
+            <h3>Notas do seu jeito</h3>
+            <p>Registre lembretes do plantão. O teclado reconhece termos médicos e permite usar suas frases em outros apps compatíveis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="plans" id="planos" aria-labelledby="precos">
+      <div class="wrap">
+        <div class="intro">
+          <p class="label">Planos para iPhone</p>
+          <h2 id="precos">Comece pela <em>CID-10 grátis.</em></h2>
+          <p>Para usar os modelos, as notas e o bulário, escolha o período da assinatura. Os dois planos incluem os mesmos recursos.</p>
+        </div>
+        <div class="prices">
+          <article>
+            <h3>Mensal</h3>
+            <p class="price">R$ 59,90 <span>por mês</span></p>
+            <p>Cobrança mensal pela Apple.</p>
+          </article>
+          <article class="year">
+            <h3>Anual</h3>
+            <p class="price">R$ 500,00 <span>por ano</span></p>
+            <p>Cobrança anual à vista.</p>
+            <p class="saving">Economize R$ 218,80 em relação a 12 mensalidades.</p>
+          </article>
+        </div>
+        <div class="checkout">
+          <p><strong>14 dias grátis</strong> para contas elegíveis, uma vez por grupo de assinaturas. Depois, a Apple cobra o plano escolhido, com renovação automática até o cancelamento. Confira a oferta na App Store brasileira.</p>
+          <a class="button store" href="https://apps.apple.com/br/app/id6849997071">Ver na App Store <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="questions wrap" id="duvidas" aria-labelledby="perguntas">
+      <div>
+        <h2 id="perguntas">Dúvidas <em>frequentes.</em></h2>
+        <a class="more" href="../iphone/">Suporte para iPhone <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+      </div>
+      <div>
+        <details>
+          <summary>Qual é a versão necessária do iOS?</summary>
+          <p>O MedPanel Mobile foi feito para iPhone com iOS 17 ou posterior.</p>
+        </details>
+        <details>
+          <summary>Como uso o teclado em outros apps?</summary>
+          <p>No iPhone, abra Ajustes › Geral › Teclado › Teclados › Adicionar Novo Teclado e escolha MedPanel. Em um campo compatível, mantenha o globo pressionado e selecione MedPanel. Com uma assinatura ativa, digite <strong>/soap</strong> e toque em ⇥ para inserir o modelo. Alguns apps e campos de senha exigem o teclado do sistema.</p>
+        </details>
+        <details>
+          <summary>Preciso permitir Acesso Total?</summary>
+          <p>A digitação básica e a consulta gratuita da CID-10 funcionam sem Acesso Total. Para compartilhar suas frases, comandos e ajustes entre o app e o teclado no iPhone, ative essa permissão. O aprendizado pessoal começa desligado.</p>
+        </details>
+        <details>
+          <summary>O que posso consultar sem internet?</summary>
+          <p>A CID-10 usa a edição brasileira de 2008 do DATASUS. Confirme a edição adotada pelo seu serviço. Com o plano ativo, a pesquisa de medicamentos também é local. A consulta à Anvisa exige internet; os PDFs salvos não são atualizados automaticamente.</p>
+        </details>
+        <details>
+          <summary>Como cancelo a assinatura ou o teste?</summary>
+          <p>Abra Ajustes › Conta Apple › Assinaturas › MedPanel. Para evitar a próxima cobrança, cancele pelo menos 24 horas antes do fim do período. Apagar o app não cancela a assinatura.</p>
+        </details>
+        <details>
+          <summary>Tenho um código de oferta. Como uso?</summary>
+          <p>Na tela de planos do MedPanel, escolha “Resgatar código da Apple”. Confira o valor, a duração e a próxima cobrança antes de confirmar. A oferta depende da validade do código e da elegibilidade da sua Conta Apple.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footrow">
+        <a class="brand" href="#inicio"><img src="simbolo.webp" width="36" height="36" alt="">MedPanel <span>Mobile</span></a>
+        <nav aria-label="Links institucionais">
+          <a href="../iphone/">Suporte</a>
+          <a href="../iphone/privacidade.html">Privacidade</a>
+          <a href="../iphone/termos.html">Termos de uso</a>
+        </nav>
+      </div>
+      <p>O MedPanel apoia a escrita e a consulta de referências. Não faz diagnósticos, não indica tratamentos nem substitui a avaliação profissional. Revise o texto e evite dados que identifiquem pacientes.</p>
+      <p>Orquestrator · C&amp;C Health and Research Inova Simples (I.S.)</p>
+    </div>
+  </footer>
+
+  <dialog id="foto" aria-labelledby="legenda">
+    <div class="bar"><h2 id="legenda">Tela do app</h2><form method="dialog"><button aria-label="Fechar imagem" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button></form></div>
+    <img width="770" height="1673" alt="">
+  </dialog>
+  <dialog id="loja" aria-labelledby="lancamento" aria-describedby="aviso">
+    <form method="dialog"><button aria-label="Fechar aviso" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button></form>
+    <img src="icone.webp" alt="" width="68" height="68">
+    <h2 id="lancamento">MedPanel para iPhone</h2>
+    <p id="aviso">A Apple ainda está avaliando o app. Até a liberação no Brasil, a App Store pode mostrar “Página não encontrada”. Enquanto isso, experimente os atalhos nesta página.</p>
+    <a class="button" href="https://apps.apple.com/br/app/id6849997071">Consultar na App Store <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    <a class="more" href="#demo">Experimente os atalhos <svg aria-hidden="true"><use href="#seta"/></svg></a>
+  </dialog>
+</body>
+</html>
